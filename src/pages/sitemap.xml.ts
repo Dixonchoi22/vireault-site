@@ -13,6 +13,7 @@ export const GET: APIRoute = () => {
     '/guides',
     '/security',
     '/privacy',
+    '/support.html',
   ];
   const paths = [
     ...staticPaths,
@@ -20,12 +21,12 @@ export const GET: APIRoute = () => {
     ...COMPARES.map((c) => c.href),
     ...GUIDES.map((g) => g.href),
   ];
-  const lastmod = '2026-11-21';
+  const lastmod = '2026-12-02';
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     paths
       .map((path) => {
-        const loc = path === '/' ? SITE.domain + '/' : `${SITE.domain}${path}/`;
+        const loc = path === '/' ? SITE.domain + '/' : path.endsWith('.html') ? `${SITE.domain}${path}` : `${SITE.domain}${path}/`;
         return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
       })
       .join('\n') +
