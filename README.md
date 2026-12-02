@@ -28,7 +28,7 @@ Only claim shipping features. Never copy Vaultaire branding or text. See `SEO-PL
 ## Hosting
 
 Deployed to GitHub Pages (branch `gh-pages`, built by `./deploy/publish-gh-pages.sh`) at https://dixonchoi22.github.io/vireault-site/.
-`/privacy.html` is the original published privacy policy, kept byte-for-byte in `public/`.
+`/privacy.html` (the published privacy policy) and `/support.html` are static pages in `public/`.
 
 To move to a custom domain later: set repo variables `SITE_URL=https://yourdomain` and `BASE_PATH=/`,
 add `public/CNAME` with the domain, and configure it in Settings → Pages. Canonicals, sitemap, robots and links follow automatically.
