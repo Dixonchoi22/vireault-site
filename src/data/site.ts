@@ -7,7 +7,7 @@ export const SITE = {
   domain: (import.meta.env.SITE as string).replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, ''),
   privacyUrl: '/privacy.html',
   packageId: 'com.vireault.app',
-  supportEmail: 'chumiapp.support@gmail.com',
+  supportEmail: 'vireaultapp.support@gmail.com',
 } as const;
 
 /** Placement on the page; stored as utm_content and in the GoatCounter event name. */
