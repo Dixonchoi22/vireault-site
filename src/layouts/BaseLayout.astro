@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
 import { absUrl, guideImagePath, DEFAULT_IMAGE } from '../data/guide-schema';
 
+const goatcounterUrl = import.meta.env.PUBLIC_GOATCOUNTER_URL as string | undefined;
+
 interface Props {
   title: string;
   description: string;
@@ -108,6 +110,9 @@ const allLd = [softwareLd, ...blocks];
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer pageSlug={pageSlug} />
+    {goatcounterUrl && (
+      <script data-goatcounter={goatcounterUrl} async src="https://gc.zgo.at/count.js" />
+    )}
   </body>
 </html>

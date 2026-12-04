@@ -17,6 +17,8 @@ jobs:
       # Override with repo variables when moving to a custom domain (e.g. SITE_URL=https://example.com, BASE_PATH=/).
       SITE_URL: ${{ vars.SITE_URL || 'https://dixonchoi22.github.io' }}
       BASE_PATH: ${{ vars.BASE_PATH || '/vireault-site' }}
+      # Leave unset until the GoatCounter site exists. Example: https://vireault.goatcounter.com/count
+      PUBLIC_GOATCOUNTER_URL: ${{ vars.PUBLIC_GOATCOUNTER_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

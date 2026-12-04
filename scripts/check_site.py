@@ -251,7 +251,8 @@ def check_play_link(href: str) -> list[str]:
     med = (qs.get("utm_medium") or [""])[0]
     if src and src not in {"vireault-site", "web"}:
         problems.append(f"unexpected utm_source={src}")
-    if med and med != "guide":
+    # "site" is the current convention; "guide" and "web" are accepted for older links.
+    if med and med not in {"site", "guide", "web"}:
         problems.append(f"unexpected utm_medium={med}")
     return problems
 

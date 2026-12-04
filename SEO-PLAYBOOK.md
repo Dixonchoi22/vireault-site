@@ -8,7 +8,7 @@ Rank for Android privacy / vault intents (hide photos, private gallery, lock fol
 
 Play CTA pattern:
 
-`https://play.google.com/store/apps/details?id=com.vireault.app&utm_source=web&utm_medium=guide&utm_campaign=<page-slug>`
+`https://play.google.com/store/apps/details?id=com.vireault.app&utm_source=vireault-site&utm_medium=site&utm_campaign=<page-slug>&utm_content=<header|footer|hero|mid|end|inline>`
 
 ## Daily routine (about 45–90 minutes)
 

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
-import { PRICING, playUrl } from '../data/site';
+import { PRICING, playUrl, playEvent } from '../data/site';
 const pageSlug = 'pricing';
 ---
 <BaseLayout
@@ -73,6 +73,6 @@ const pageSlug = 'pricing';
     </section>
 
     <Cta pageSlug={pageSlug} heading="Start on the free plan" body="Install from Google Play, create a vault, and import a few private files before you decide on Pro." />
-    <p><a class="btn btn-primary" href={playUrl(pageSlug)}>View on Google Play</a></p>
+    <p><a class="btn btn-primary" href={playUrl(pageSlug, 'inline')} data-goatcounter-click={playEvent(pageSlug, 'inline')} data-goatcounter-title={`Play CTA ${pageSlug} inline`}>View on Google Play</a></p>
   </div>
 </BaseLayout>
