@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, playUrl } from '../data/site';
+import { SITE, NAV, playUrl, playEvent } from '../data/site';
 interface Props {
   currentPath?: string;
   pageSlug: string;
@@ -19,7 +19,7 @@ const { currentPath = '/', pageSlug } = Astro.props;
           {item.label}
         </a>
       ))}
-      <a class="btn btn-primary" href={playUrl(pageSlug)}>Get on Google Play</a>
+      <a class="btn btn-primary" href={playUrl(pageSlug, 'header')} data-goatcounter-click={playEvent(pageSlug, 'header')} data-goatcounter-title={`Play CTA ${pageSlug} header`}>Get on Google Play</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
       Menu
@@ -29,7 +29,7 @@ const { currentPath = '/', pageSlug } = Astro.props;
     {NAV.map((item) => (
       <a href={item.href}>{item.label}</a>
     ))}
-    <a class="btn btn-primary" href={playUrl(pageSlug)}>Get on Google Play</a>
+    <a class="btn btn-primary" href={playUrl(pageSlug, 'header')} data-goatcounter-click={playEvent(pageSlug, 'header')} data-goatcounter-title={`Play CTA ${pageSlug} header`}>Get on Google Play</a>
   </nav>
 </header>
 <script>

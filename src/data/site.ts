@@ -8,12 +8,33 @@ export const SITE = {
   privacyUrl: '/privacy.html',
   packageId: 'com.vireault.app',
   supportEmail: 'chumiapp.support@gmail.com',
-  playBase:
-    'https://play.google.com/store/apps/details?id=com.vireault.app&utm_source=vireault-site&utm_medium=guide&utm_campaign=',
 } as const;
 
-export function playUrl(pageSlug: string): string {
-  return `${SITE.playBase}${encodeURIComponent(pageSlug)}`;
+/** Placement on the page; stored as utm_content and in the GoatCounter event name. */
+export type PlayContent = 'header' | 'footer' | 'hero' | 'mid' | 'end' | 'inline';
+
+/**
+ * Play Store URL for Vireault, with a stable UTM convention:
+ *   utm_source=vireault-site
+ *   utm_medium=site
+ *   utm_campaign=<pageSlug>
+ *   utm_content=<placement>
+ * check_site.py also still accepts the older medium values "guide" and "web".
+ */
+export function playUrl(pageSlug: string, content: PlayContent = 'end'): string {
+  const params = new URLSearchParams({
+    id: SITE.packageId,
+    utm_source: 'vireault-site',
+    utm_medium: 'site',
+    utm_campaign: pageSlug,
+    utm_content: content,
+  });
+  return `https://play.google.com/store/apps/details?${params.toString()}`;
+}
+
+/** GoatCounter event name for a Play CTA. Must not start with '/'. */
+export function playEvent(pageSlug: string, content: PlayContent = 'end'): string {
+  return `play:${pageSlug}:${content}`;
 }
 
 export const PRICING = {

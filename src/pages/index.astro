@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FEATURES, GUIDES, COMPARES, PRICING, playUrl } from '../data/site';
+import { FEATURES, GUIDES, COMPARES, PRICING, playUrl, playEvent } from '../data/site';
 const pageSlug = 'home';
 const trust = [
   { k: 'No account', v: 'Open the app and create a vault. No email, no phone number.' },
@@ -34,7 +34,7 @@ const faqs = [
       <h1>Hiding a photo isn't<br /><u>protecting it</u>.<br /><span class="h1-accent">Vireault seals it.</span></h1>
       <p class="lead lead-bar"><strong>Photos, videos and files locked with a key only you hold.</strong><br />Encrypted on your Android phone. No sign-up, no cloud, no email.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-xl" href={playUrl('home-hero')}>Get it on Google Play</a>
+        <a class="btn btn-primary btn-xl" href={playUrl('home', 'hero')} data-goatcounter-click={playEvent('home', 'hero')} data-goatcounter-title="Play CTA home hero">Get it on Google Play</a>
       </div>
       <div class="qr-card">
         <img src="/images/download-qr.svg" width="96" height="96" alt="QR code to download Vireault" />
@@ -105,7 +105,7 @@ const faqs = [
     <aside class="cta-band big">
       <h2>If someone picks up your phone, your gallery shows nothing private.</h2>
       <p>Move what matters into Vireault and it stays encrypted until you unlock it.</p>
-      <p><a class="btn btn-primary" href={playUrl('home-mid')}>Get it on Google Play</a></p>
+      <p><a class="btn btn-primary" href={playUrl('home', 'mid')} data-goatcounter-click={playEvent('home', 'mid')} data-goatcounter-title="Play CTA home mid">Get it on Google Play</a></p>
     </aside>
   </section>
 

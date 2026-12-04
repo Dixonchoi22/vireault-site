@@ -5,7 +5,7 @@ Usage:
   python3 scripts/new_guide.py <slug> "Title" "Meta description" ["Breadcrumb label"]
 
 Play CTAs use the site Cta component + playUrl(), which tags:
-  utm_source=vireault-site&utm_medium=guide&utm_campaign=<slug>
+  utm_source=vireault-site&utm_medium=site&utm_campaign=<slug>&utm_content=<placement>
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ SITE_TS = ROOT / "src" / "data" / "site.ts"
 
 PLAY_UTM = (
     "https://play.google.com/store/apps/details?id=com.vireault.app"
-    "&utm_source=vireault-site&utm_medium=guide&utm_campaign={slug}"
+    "&utm_source=vireault-site&utm_medium=site&utm_campaign={slug}&utm_content=end"
 )
 
 

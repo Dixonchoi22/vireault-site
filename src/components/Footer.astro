@@ -1,11 +1,15 @@
 ---
-import { SITE, FEATURES, COMPARES, GUIDES, playUrl } from '../data/site';
+import { SITE, FEATURES, COMPARES, GUIDES, playUrl, playEvent } from '../data/site';
+interface Props {
+  pageSlug: string;
+}
+const { pageSlug } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-cta">
       <p><strong>Lock your private media in under a minute.</strong></p>
-      <a class="btn btn-primary" href={playUrl('footer')}>Get it on Google Play</a>
+      <a class="btn btn-primary" href={playUrl(pageSlug, 'footer')} data-goatcounter-click={playEvent(pageSlug, 'footer')} data-goatcounter-title={`Play CTA ${pageSlug} footer`}>Get it on Google Play</a>
     </div>
   </div>
   <div class="container footer-grid">
