@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
+import { SITE } from '../data/site';
 const pageSlug = 'about';
 ---
 <BaseLayout title="About Vireault" description="Why Vireault exists: an Android vault built around local encryption, no accounts and honest feature claims." path="/about" pageSlug={pageSlug}>
@@ -21,7 +22,7 @@ const pageSlug = 'about';
       <h2>How it is built</h2>
       <p>Keys are derived with Argon2id, files are sealed with AES-256-GCM, and the index is encrypted so names stay hidden. Read the <a href="/features">feature pages</a> for detail, or the <a href="/privacy.html">privacy policy</a> for exactly what is (and is not) collected.</p>
       <h2>Get in touch</h2>
-      <p>Questions or bug reports: <a href="mailto:chumiapp.support@gmail.com">chumiapp.support@gmail.com</a>. See also the <a href="/faq">FAQ</a> and <a href="/whats-new">what's new</a>.</p>
+      <p>Questions or bug reports: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>. See also the <a href="/faq">FAQ</a> and <a href="/whats-new">what's new</a>.</p>
     </article>
     <Cta pageSlug={pageSlug} />
   </div>
